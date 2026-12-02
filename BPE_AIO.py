@@ -342,7 +342,7 @@ def choose_levels():
 def main(levels=None):
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     CORPUS_PATH = os.path.join(BASE_DIR, "data", "vi_wiki_80mb.txt")
-    TRAIN_MB = 75          # Chỉ đọc 75 MB đầu để huấn luyện (5 MB cuối dành cho encoding_2.py)
+    TRAIN_MB = 75          # Chỉ đọc 75 MB đầu để huấn luyện (5 MB cuối dành cho encoding.py)
     NUM_MERGES = 8000
     MIN_WORD_FREQ = 5
     MIN_PAIR_FREQ = 2

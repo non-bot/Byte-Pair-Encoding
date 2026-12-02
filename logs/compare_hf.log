@@ -1,0 +1,8 @@
+=== K=8000 | Repeats=3 | Train=75MB (U'=29376, Prep=5.874s) | Test=5.56MB (S=1091805) ===
+  BPE_tu_cai    : |V|=8185 | N=1404769 | F=1.2866 | UNK=0.3624% | Train=0.4702s [0.3925, 0.4702, 0.5095]
+  HF_tokenizers : |V|=8185 | N=1243353 | F=1.1388 | UNK=0.4095% | Train=4.5776s [4.5503, 4.5776, 5.1971]
+  Toc_do_encode:
+    BPE_tu_cai (khong cache): 9.5166s [10.3287, 9.4776, 9.5166] | 114,726 âm tiết/s
+    BPE_tu_cai (LRU cache, cold): 5.1229s [5.011, 5.1229, 5.4175] | 213,122 âm tiết/s
+    HF_tokenizers (encode): 3.6718s [3.8016, 3.6718, 3.6639] | 297,349 âm tiết/s
+    HF_tokenizers (encode_batch): 0.5615s [0.6017, 0.5615, 0.5224] | 1,944,443 âm tiết/s

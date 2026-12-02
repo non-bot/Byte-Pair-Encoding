@@ -3,17 +3,8 @@ import tempfile
 import unicodedata
 import unittest
 from collections import Counter
-
-try:
-    from BPE_AIO import save_model, train_bpe
-except ImportError:
-    from BPE_AIO import save_model, train_bpe
-
-try:
-    from encoding import BPETokenizer
-except ImportError:
-    from encoding import BPETokenizer
-
+from BPE_AIO import save_model, train_bpe
+from encoding import BPETokenizer
 
 class TestVietnameseBPE(unittest.TestCase):
     """Bộ kiểm thử đơn vị (Unit Test) cho huấn luyện BPE và tính chất decode(encode(x)) == x."""

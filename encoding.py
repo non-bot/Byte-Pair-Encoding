@@ -2,6 +2,7 @@ import json
 import os
 import re
 import time
+import statistics
 import unicodedata
 from functools import lru_cache
 

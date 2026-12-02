@@ -1,0 +1,5 @@
+﻿Phuong_phap,Vocab_size,Train_s,Test_S,Test_N,F,UNK_tok_pct,Encode_s,Am_tiet_moi_giay
+BPE_tu_cai (khong cache),8185,0.4702,1091805,1404769,1.2866,0.3624,9.5166,114726
+"BPE_tu_cai (LRU cache, cold)",8185,0.4702,1091805,1404769,1.2866,0.3624,5.1229,213122
+HF_tokenizers (encode),8185,4.5776,1091805,1243353,1.1388,0.4095,3.6718,297349
+HF_tokenizers (encode_batch),8185,4.5776,1091805,1243353,1.1388,0.4095,0.5615,1944443

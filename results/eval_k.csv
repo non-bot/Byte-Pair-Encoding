@@ -1,0 +1,3 @@
+﻿K,Vocab_size,Test_S,Test_N,F,UNK_tok_pct,VN_luot_pct,VN_loai_pct,Khac_luot_pct,Khac_loai_pct,Train_s,Encode_s,File_KB
+4000,4185,1091805,1468138,1.3447,0.3468,94.22,22.72,18.71,1.45,0.443,5.4178,260.8
+8000,8185,1091805,1404769,1.2866,0.3624,97.37,37.22,32.56,5.39,0.483,5.1636,519.0
