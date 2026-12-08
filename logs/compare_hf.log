@@ -1,8 +1,11 @@
-=== K=8000 | Repeats=3 | Train=75MB (U'=29376, Prep=5.874s) | Test=5.56MB (S=1091805) ===
-  BPE_tu_cai    : |V|=8185 | N=1404769 | F=1.2866 | UNK=0.3624% | Train=0.4702s [0.3925, 0.4702, 0.5095]
-  HF_tokenizers : |V|=8185 | N=1243353 | F=1.1388 | UNK=0.4095% | Train=4.5776s [4.5503, 4.5776, 5.1971]
+=== |V|=8185 | Repeats=3 | Train=75MB (U'=29376, Prep=6.496s) | Test=5.56MB (S=1091805) ===
+  BPE_tu_cai    : K=8000 | |V|=8185 | N=1404769 | F=1.2866 | UNK=0.3624% | Train=0.6217s [0.4894, 0.6217, 0.6634]
+  BPE_tu_cai_eow: K=7818 | |V|=8185 | N=1243413 | F=1.1389 | UNK=0.4094% | Train=0.5473s [0.5473, 0.4855, 0.8161]
+  HF_tokenizers : K=7818 | |V|=8185 | N=1243353 | F=1.1388 | UNK=0.4095% | Train=5.0305s [5.3585, 5.0305, 4.9107]
   Toc_do_encode:
-    BPE_tu_cai (khong cache): 9.5166s [10.3287, 9.4776, 9.5166] | 114,726 âm tiết/s
-    BPE_tu_cai (LRU cache, cold): 5.1229s [5.011, 5.1229, 5.4175] | 213,122 âm tiết/s
-    HF_tokenizers (encode): 3.6718s [3.8016, 3.6718, 3.6639] | 297,349 âm tiết/s
-    HF_tokenizers (encode_batch): 0.5615s [0.6017, 0.5615, 0.5224] | 1,944,443 âm tiết/s
+    BPE_tu_cai     (khong cache    ): 9.3723s [9.4882, 9.3723, 9.2755] |   116,493 âm tiết/s
+    BPE_tu_cai     (LRU cache, cold): 4.8363s [4.9095, 4.8101, 4.8363] |   225,752 âm tiết/s
+    BPE_tu_cai_eow (khong cache    ): 7.8686s [7.8671, 7.9027, 7.8686] |   138,755 âm tiết/s
+    BPE_tu_cai_eow (LRU cache, cold): 4.7662s [4.7663, 4.7654, 4.7662] |   229,072 âm tiết/s
+    HF_tokenizers  (encode         ): 3.0703s [3.0587, 3.0703, 3.0849] |   355,602 âm tiết/s
+    HF_tokenizers  (encode_batch   ): 0.4845s [0.4563, 0.4845, 0.4955] | 2,253,467 âm tiết/s

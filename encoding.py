@@ -13,11 +13,12 @@ class BPETokenizer:
     DEFAULT_PATTERN = r"\w+|[^\w\s]"
     DEFAULT_RX = re.compile(DEFAULT_PATTERN, re.UNICODE)
 
-    def __init__(self, vocab, merges, eow="</w>", pattern=DEFAULT_PATTERN, unk_token="<unk>", cache_size=65536):
+    def __init__(self, vocab, merges, eow="</w>", pattern=DEFAULT_PATTERN, unk_token="<unk>", cache_size=65536, attach_eow=False):
         self.vocab = vocab if isinstance(vocab, dict) else {t: i for i, t in enumerate(vocab)}
         self.id_to_token = {i: t for t, i in self.vocab.items()}
         self.merge_ranks = {tuple(p): r for r, p in enumerate(merges)}
         self.eow = eow
+        self.attach_eow = attach_eow
         self.unk_token = unk_token
         self.unk_id = self.vocab.get(unk_token, 0)
         self._rx = self.DEFAULT_RX if pattern == self.DEFAULT_PATTERN else re.compile(pattern, re.UNICODE)
@@ -36,12 +37,22 @@ class BPETokenizer:
             pattern=cfg.get("pre_tokenize_pattern", cls.DEFAULT_PATTERN),
             unk_token=cfg.get("unk_token", "<unk>"),
             cache_size=cache_size,
+            attach_eow=cfg.get("attach_eow", cfg.get("end_of_word", "</w>") not in data["vocab"])
         )
 
     def _encode_word(self, word, use_unk=False):
-        tokens = ([ch if ch in self.vocab else self.unk_token for ch in word] if use_unk else list(word)) + [self.eow]
+        if not word:
+            return ()
+        if self.attach_eow:
+            last = word[-1] + self.eow
+            if use_unk:
+                tokens = [ch if ch in self.vocab else self.unk_token for ch in word[:-1]]
+                tokens.append(last if last in self.vocab else self.unk_token)
+            else:
+                tokens = list(word[:-1]) + [last]
+        else:
+            tokens = ([ch if ch in self.vocab else self.unk_token for ch in word] if use_unk else list(word)) + [self.eow]
         ranks, inf = self.merge_ranks, float("inf")
-
         while len(tokens) > 1:
             best_pair = min(
                 ((tokens[i], tokens[i + 1]) for i in range(len(tokens) - 1)),

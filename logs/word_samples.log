@@ -1,21 +1,21 @@
-=== K=(4000, 8000) | Quet_full_file | Ten_rieng=13198 (gop_1=683) | Tu_hiem=325 (gop_1=1) | Lay_mau=20 ===
-   1. [Tên riêng] Càn (test=32, train=177) | K4000(2): ['C', 'àn</w>'] | K8000(1): ['Càn</w>']
-   2. [Tên riêng] Jonathan (test=14, train=113) | K4000(4): ['J', 'on', 'a', 'than</w>'] | K8000(1): ['Jonathan</w>']
-   3. [Tên riêng] Ian (test=8, train=99) | K4000(2): ['I', 'an</w>'] | K8000(1): ['Ian</w>']
-   4. [Tên riêng] Aristotle (test=4, train=167) | K4000(4): ['Ari', 'st', 'ot', 'le</w>'] | K8000(1): ['Aristotle</w>']
-   5. [Tên riêng] Studies (test=2, train=138) | K4000(3): ['Stu', 'di', 'es</w>'] | K8000(1): ['Studies</w>']
-   6. [Tên riêng] Aetolia (test=4, train=0) | K4000(4): ['A', 'et', 'ol', 'ia</w>'] | K8000(4): ['A', 'et', 'ol', 'ia</w>']
-   7. [Tên riêng] Malek (test=2, train=2) | K4000(3): ['Mal', 'e', 'k</w>'] | K8000(2): ['Mal', 'ek</w>']
-   8. [Tên riêng] Craigenmaddie (test=1, train=0) | K4000(8): ['C', 'ra', 'ig', 'en', 'm', 'ad', 'di', 'e</w>'] | K8000(6): ['Cra', 'ig', 'en', 'm', 'ad', 'die</w>']
-   9. [Tên riêng] Lourdes (test=1, train=4) | K4000(3): ['L', 'our', 'des</w>'] | K8000(3): ['L', 'our', 'des</w>']
-  10. [Tên riêng] Starbuck (test=1, train=0) | K4000(4): ['St', 'ar', 'bu', 'ck</w>'] | K8000(4): ['St', 'ar', 'bu', 'ck</w>']
-  11. [Từ hiếm] amo (test=1, train=0) | K4000(2): ['am', 'o</w>'] | K8000(1): ['amo</w>']
-  12. [Từ hiếm] basson (test=1, train=0) | K4000(3): ['b', 'as', 'son</w>'] | K8000(2): ['bas', 'son</w>']
-  13. [Từ hiếm] cymosa (test=1, train=0) | K4000(4): ['cy', 'm', 'os', 'a</w>'] | K8000(4): ['cy', 'm', 'os', 'a</w>']
-  14. [Từ hiếm] glide (test=1, train=0) | K4000(3): ['g', 'li', 'de</w>'] | K8000(3): ['g', 'li', 'de</w>']
-  15. [Từ hiếm] lappa (test=1, train=0) | K4000(3): ['l', 'ap', 'pa</w>'] | K8000(3): ['l', 'ap', 'pa</w>']
-  16. [Từ hiếm] nhậ (test=1, train=0) | K4000(3): ['nh', 'ậ', '</w>'] | K8000(3): ['nh', 'ậ', '</w>']
-  17. [Từ hiếm] pusô (test=1, train=0) | K4000(3): ['p', 'us', 'ô</w>'] | K8000(3): ['p', 'us', 'ô</w>']
-  18. [Từ hiếm] tapa (test=1, train=0) | K4000(3): ['t', 'ap', 'a</w>'] | K8000(3): ['t', 'ap', 'a</w>']
-  19. [Từ hiếm] vite (test=1, train=0) | K4000(2): ['v', 'ite</w>'] | K8000(2): ['v', 'ite</w>']
-  20. [Từ hiếm] nữu (test=2, train=0) | K4000(2): ['n', 'ữu</w>'] | K8000(2): ['n', 'ữu</w>']
+=== 20 TỪ TIẾNG VIỆT HIẾM | K=(4000, 8000) | Tổng âm tiết=41 | K4000: 79 tok (giữ nguyên 0/20) | K8000: 73 tok (giữ nguyên 2/20) ===
+   1. [Địa danh] Mù Cang Chải (S=3, train=[Mù:25, Cang:60, Chải:15]) | K4000(6): M | ù</w> | C | ang</w> | Ch | ải</w> | K8000(6): M | ù</w> | C | ang</w> | Ch | ải</w>
+   2. [Địa danh] Khâu Phạ (S=2, train=[Khâu:95, Phạ:2]) | K4000(4): Kh | âu</w> | Ph | ạ</w> | K8000(4): Kh | âu</w> | Ph | ạ</w>
+   3. [Địa danh] Lũng Cú (S=2, train=[Lũng:92, Cú:129]) | K4000(4): L | ũng</w> | C | ú</w> | K8000(3): L | ũng</w> | Cú</w>
+   4. [Địa danh] Nậm Nhùn (S=2, train=[Nậm:144, Nhùn:11]) | K4000(4): N | ậm</w> | Nh | ùn</w> | K8000(3): Nậm</w> | Nh | ùn</w>
+   5. [Địa danh] Sìn Hồ (S=2, train=[Sìn:26, Hồ:5102]) | K4000(3): S | ìn</w> | Hồ</w> | K8000(3): S | ìn</w> | Hồ</w>
+   6. [Địa danh] Pác Bó (S=2, train=[Pác:22, Bó:25]) | K4000(4): P | ác</w> | B | ó</w> | K8000(4): P | ác</w> | B | ó</w>
+   7. [Địa danh] Mường Nhé (S=2, train=[Mường:764, Nhé:28]) | K4000(3): Mường</w> | Nh | é</w> | K8000(3): Mường</w> | Nh | é</w>
+   8. [Hán Việt] nhiễu nhương (S=2, train=[nhiễu:459, nhương:5]) | K4000(3): nhiễu</w> | nh | ương</w> | K8000(3): nhiễu</w> | nh | ương</w>
+   9. [Hán Việt] uẩn khúc (S=2, train=[uẩn:114, khúc:1624]) | K4000(3): u | ẩn</w> | khúc</w> | K8000(2): uẩn</w> | khúc</w>
+  10. [Hán Việt] khiếm nhã (S=2, train=[khiếm:100, nhã:406]) | K4000(3): kh | iếm</w> | nhã</w> | K8000(2): khiếm</w> | nhã</w>
+  11. [Hán Việt] tị hiềm (S=2, train=[tị:335, hiềm:38]) | K4000(4): t | ị</w> | h | iềm</w> | K8000(3): tị</w> | h | iềm</w>
+  12. [Hán Việt] khuyển mã (S=2, train=[khuyển:20, mã:3719]) | K4000(3): kh | uyển</w> | mã</w> | K8000(3): kh | uyển</w> | mã</w>
+  13. [Hán Việt] bĩ cực (S=2, train=[bĩ:1, cực:5046]) | K4000(3): b | ĩ</w> | cực</w> | K8000(3): b | ĩ</w> | cực</w>
+  14. [Hán Việt] lẫm liệt (S=2, train=[lẫm:20, liệt:1707]) | K4000(3): l | ẫm</w> | liệt</w> | K8000(3): l | ẫm</w> | liệt</w>
+  15. [Từ láy] khúc khuỷu (S=2, train=[khúc:1624, khuỷu:74]) | K4000(4): khúc</w> | khu | ỷ | u</w> | K8000(4): khúc</w> | khu | ỷ | u</w>
+  16. [Từ láy] ngoằn ngoèo (S=2, train=[ngoằn:12, ngoèo:9]) | K4000(5): ngo | ằ | n</w> | ngo | èo</w> | K8000(4): ngo | ằn</w> | ngo | èo</w>
+  17. [Từ láy] khấp khểnh (S=2, train=[khấp:4, khểnh:2]) | K4000(5): kh | ấp</w> | kh | ể | nh</w> | K8000(5): kh | ấp</w> | kh | ể | nh</w>
+  18. [Từ láy] lởm chởm (S=2, train=[lởm:5, chởm:5]) | K4000(6): l | ở | m</w> | ch | ở | m</w> | K8000(6): l | ở | m</w> | ch | ở | m</w>
+  19. [Từ láy] ngấp nghé (S=2, train=[ngấp:2, nghé:3]) | K4000(4): ng | ấp</w> | ngh | é</w> | K8000(4): ng | ấp</w> | ngh | é</w>
+  20. [Từ láy] loạng choạng (S=2, train=[loạng:0, choạng:0]) | K4000(5): lo | ạng</w> | ch | o | ạng</w> | K8000(5): lo | ạng</w> | ch | o | ạng</w>

@@ -1,21 +1,21 @@
-﻿Nhom,Tu,Tan_suat_test,Tan_suat_train,Tach_K4000,So_tok_K4000,Tach_K8000,So_tok_K8000
-Tên riêng,Càn,32,177,C | àn</w>,2,Càn</w>,1
-Tên riêng,Jonathan,14,113,J | on | a | than</w>,4,Jonathan</w>,1
-Tên riêng,Ian,8,99,I | an</w>,2,Ian</w>,1
-Tên riêng,Aristotle,4,167,Ari | st | ot | le</w>,4,Aristotle</w>,1
-Tên riêng,Studies,2,138,Stu | di | es</w>,3,Studies</w>,1
-Tên riêng,Aetolia,4,0,A | et | ol | ia</w>,4,A | et | ol | ia</w>,4
-Tên riêng,Malek,2,2,Mal | e | k</w>,3,Mal | ek</w>,2
-Tên riêng,Craigenmaddie,1,0,C | ra | ig | en | m | ad | di | e</w>,8,Cra | ig | en | m | ad | die</w>,6
-Tên riêng,Lourdes,1,4,L | our | des</w>,3,L | our | des</w>,3
-Tên riêng,Starbuck,1,0,St | ar | bu | ck</w>,4,St | ar | bu | ck</w>,4
-Từ hiếm,amo,1,0,am | o</w>,2,amo</w>,1
-Từ hiếm,basson,1,0,b | as | son</w>,3,bas | son</w>,2
-Từ hiếm,cymosa,1,0,cy | m | os | a</w>,4,cy | m | os | a</w>,4
-Từ hiếm,glide,1,0,g | li | de</w>,3,g | li | de</w>,3
-Từ hiếm,lappa,1,0,l | ap | pa</w>,3,l | ap | pa</w>,3
-Từ hiếm,nhậ,1,0,nh | ậ | </w>,3,nh | ậ | </w>,3
-Từ hiếm,pusô,1,0,p | us | ô</w>,3,p | us | ô</w>,3
-Từ hiếm,tapa,1,0,t | ap | a</w>,3,t | ap | a</w>,3
-Từ hiếm,vite,1,0,v | ite</w>,2,v | ite</w>,2
-Từ hiếm,nữu,2,0,n | ữu</w>,2,n | ữu</w>,2
+﻿Nhom,Tu,So_am_tiet,Tan_suat_train_am_tiet,Tach_K4000,So_tok_K4000,Tach_K8000,So_tok_K8000,Giam_tok
+Địa danh,Mù Cang Chải,3,"Mù:25, Cang:60, Chải:15",M | ù</w> | C | ang</w> | Ch | ải</w>,6,M | ù</w> | C | ang</w> | Ch | ải</w>,6,0
+Địa danh,Khâu Phạ,2,"Khâu:95, Phạ:2",Kh | âu</w> | Ph | ạ</w>,4,Kh | âu</w> | Ph | ạ</w>,4,0
+Địa danh,Lũng Cú,2,"Lũng:92, Cú:129",L | ũng</w> | C | ú</w>,4,L | ũng</w> | Cú</w>,3,1
+Địa danh,Nậm Nhùn,2,"Nậm:144, Nhùn:11",N | ậm</w> | Nh | ùn</w>,4,Nậm</w> | Nh | ùn</w>,3,1
+Địa danh,Sìn Hồ,2,"Sìn:26, Hồ:5102",S | ìn</w> | Hồ</w>,3,S | ìn</w> | Hồ</w>,3,0
+Địa danh,Pác Bó,2,"Pác:22, Bó:25",P | ác</w> | B | ó</w>,4,P | ác</w> | B | ó</w>,4,0
+Địa danh,Mường Nhé,2,"Mường:764, Nhé:28",Mường</w> | Nh | é</w>,3,Mường</w> | Nh | é</w>,3,0
+Hán Việt,nhiễu nhương,2,"nhiễu:459, nhương:5",nhiễu</w> | nh | ương</w>,3,nhiễu</w> | nh | ương</w>,3,0
+Hán Việt,uẩn khúc,2,"uẩn:114, khúc:1624",u | ẩn</w> | khúc</w>,3,uẩn</w> | khúc</w>,2,1
+Hán Việt,khiếm nhã,2,"khiếm:100, nhã:406",kh | iếm</w> | nhã</w>,3,khiếm</w> | nhã</w>,2,1
+Hán Việt,tị hiềm,2,"tị:335, hiềm:38",t | ị</w> | h | iềm</w>,4,tị</w> | h | iềm</w>,3,1
+Hán Việt,khuyển mã,2,"khuyển:20, mã:3719",kh | uyển</w> | mã</w>,3,kh | uyển</w> | mã</w>,3,0
+Hán Việt,bĩ cực,2,"bĩ:1, cực:5046",b | ĩ</w> | cực</w>,3,b | ĩ</w> | cực</w>,3,0
+Hán Việt,lẫm liệt,2,"lẫm:20, liệt:1707",l | ẫm</w> | liệt</w>,3,l | ẫm</w> | liệt</w>,3,0
+Từ láy,khúc khuỷu,2,"khúc:1624, khuỷu:74",khúc</w> | khu | ỷ | u</w>,4,khúc</w> | khu | ỷ | u</w>,4,0
+Từ láy,ngoằn ngoèo,2,"ngoằn:12, ngoèo:9",ngo | ằ | n</w> | ngo | èo</w>,5,ngo | ằn</w> | ngo | èo</w>,4,1
+Từ láy,khấp khểnh,2,"khấp:4, khểnh:2",kh | ấp</w> | kh | ể | nh</w>,5,kh | ấp</w> | kh | ể | nh</w>,5,0
+Từ láy,lởm chởm,2,"lởm:5, chởm:5",l | ở | m</w> | ch | ở | m</w>,6,l | ở | m</w> | ch | ở | m</w>,6,0
+Từ láy,ngấp nghé,2,"ngấp:2, nghé:3",ng | ấp</w> | ngh | é</w>,4,ng | ấp</w> | ngh | é</w>,4,0
+Từ láy,loạng choạng,2,"loạng:0, choạng:0",lo | ạng</w> | ch | o | ạng</w>,5,lo | ạng</w> | ch | o | ạng</w>,5,0

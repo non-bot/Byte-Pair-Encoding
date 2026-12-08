@@ -1,5 +1,7 @@
-﻿Phuong_phap,Vocab_size,Train_s,Test_S,Test_N,F,UNK_tok_pct,Encode_s,Am_tiet_moi_giay
-BPE_tu_cai (khong cache),8185,0.4702,1091805,1404769,1.2866,0.3624,9.5166,114726
-"BPE_tu_cai (LRU cache, cold)",8185,0.4702,1091805,1404769,1.2866,0.3624,5.1229,213122
-HF_tokenizers (encode),8185,4.5776,1091805,1243353,1.1388,0.4095,3.6718,297349
-HF_tokenizers (encode_batch),8185,4.5776,1091805,1243353,1.1388,0.4095,0.5615,1944443
+﻿Phuong_phap,K,Vocab_size,Train_s,Test_S,Test_N,F,UNK_tok_pct,Encode_s,Am_tiet_moi_giay
+BPE_tu_cai (khong cache),8000,8185,0.6217,1091805,1404769,1.2866,0.3624,9.3723,116493
+"BPE_tu_cai (LRU cache, cold)",8000,8185,0.6217,1091805,1404769,1.2866,0.3624,4.8363,225752
+BPE_tu_cai_eow (khong cache),7818,8185,0.5473,1091805,1243413,1.1389,0.4094,7.8686,138755
+"BPE_tu_cai_eow (LRU cache, cold)",7818,8185,0.5473,1091805,1243413,1.1389,0.4094,4.7662,229072
+HF_tokenizers (encode),7818,8185,5.0305,1091805,1243353,1.1388,0.4095,3.0703,355602
+HF_tokenizers (encode_batch),7818,8185,5.0305,1091805,1243353,1.1388,0.4095,0.4845,2253467

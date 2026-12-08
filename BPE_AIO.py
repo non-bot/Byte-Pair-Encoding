@@ -104,7 +104,10 @@ def _merge_list(tokens, p0, p1, merged):
             i += 1
     return out
 
-def _train_dll(word_counts, num_merges, min_pair_freq, eow, vocab, log_interval, log_file):
+def _word_tokens(word, eow, attach_eow):
+    return list(word[:-1]) + [word[-1] + eow] if attach_eow else list(word) + [eow]
+
+def _train_dll(word_counts, num_merges, min_pair_freq, eow, vocab, log_interval, log_file, attach_eow=False):
     """Mức 3: Inverted Index (pair -> nodes) + Max-Heap + Doubly Linked List."""
     t0 = time.perf_counter()
     pair_counts, pair_nodes = defaultdict(int), defaultdict(list)
@@ -113,7 +116,7 @@ def _train_dll(word_counts, num_merges, min_pair_freq, eow, vocab, log_interval,
         if not word or freq <= 0:
             continue
         prev = None
-        for ch in list(word) + [eow]:
+        for ch in _word_tokens(word, eow, attach_eow):
             node = _Node(ch, freq)
             if prev is not None:
                 prev.next, node.prev = node, prev
@@ -196,24 +199,32 @@ def _train_dll(word_counts, num_merges, min_pair_freq, eow, vocab, log_interval,
 
     return merges, round(time.perf_counter() - t0, 3)
 
-def train_bpe(word_counts, num_merges, level="2", min_pair_freq=2, eow="</w>", log_interval=500, log_file=None, extra_tokens=None):
+def train_bpe(word_counts, num_merges, level="2", min_pair_freq=2, eow="</w>", log_interval=500, log_file=None, extra_tokens=None, attach_eow=False, target_vocab_size=None):
     """Hàm BPE duy nhất điều phối 4 mức tăng tốc: '0', '1', '2', '3'."""
     if level not in LEVELS:
         raise ValueError(f"Mức không hợp lệ: '{level}'. Chỉ chọn: {list(LEVELS)}")
 
-    base = {ch for w, f in word_counts.items() if w and f > 0 for ch in list(w) + [eow]}
-    if extra_tokens:
+    base = {tok for w, f in word_counts.items() if w and f > 0 for tok in _word_tokens(w, eow, attach_eow)}
+    if attach_eow:
+        all_chars = {ch for w, f in word_counts.items() if w and f > 0 for ch in w}
+        if extra_tokens:
+            all_chars.update(extra_tokens)
+        base.update(all_chars)
+        base.update(ch + eow for ch in all_chars)
+    elif extra_tokens:
         base.update(extra_tokens)
     vocab = {"<unk>": 0}
     for tok in sorted(base):
         vocab.setdefault(tok, len(vocab))
+    if target_vocab_size is not None:
+        num_merges = max(0, target_vocab_size - len(vocab))
 
     if level == "3":
-        merges, elapsed = _train_dll(word_counts, num_merges, min_pair_freq, eow, vocab, log_interval, log_file)
+        merges, elapsed = _train_dll(word_counts, num_merges, min_pair_freq, eow, vocab, log_interval, log_file, attach_eow=attach_eow)
         return {"level": level, "vocab": vocab, "merges": merges, "time": elapsed}
 
     t0 = time.perf_counter()
-    words = [list(w) + [eow] for w, f in word_counts.items() if w and f > 0]
+    words = [_word_tokens(w, eow, attach_eow) for w, f in word_counts.items() if w and f > 0]
     freqs = [f for w, f in word_counts.items() if w and f > 0]
     use_inv, use_heap = level in ("1", "2"), level == "2"
     merges = []

@@ -57,6 +57,51 @@ def eval_token(tok, test_counts):
     )
 
 
+def run_eval(k_list, word_counts, prep_t, norm_test, test_counts, test_mb, attach_eow=False, target_vs=None):
+    suffix = "_eow" if attach_eow else ""
+    rows, logs, vocab_sizes = [], [], {}
+    for k in k_list:
+        target_v = target_vs[k] if target_vs else None
+        tr_runs = []
+        for _ in range(REPEATS):
+            res = train_bpe(
+                word_counts, k, level="3", min_pair_freq=2,
+                log_interval=0, extra_tokens=EXTRA_TOKENS,
+                attach_eow=attach_eow, target_vocab_size=target_v,
+            )
+            tr_runs.append(res["time"])
+
+        k_done, V = len(res["merges"]), len(res["vocab"])
+        vocab_sizes[k] = V
+        tr_med = round(statistics.median(tr_runs), 3)
+        size_kb = save_model(
+            os.path.join(BASE_DIR, "model", f"bpe_k{k}{suffix}.json"),
+            res, preprocess_time=prep_t,
+        )
+        tok = BPETokenizer(res["vocab"], res["merges"], attach_eow=attach_eow)
+        S, N, F, unk_pct, vn_tok, vn_type, khac_tok, khac_type = eval_token(tok, test_counts)
+        _, enc_runs, enc_med = median_time(lambda: (tok.clear_cache(), tok.encode(norm_test, use_cache=True))[1])
+
+        rows.append([k_done, V, S, N, F, unk_pct, vn_tok, vn_type, khac_tok, khac_type, tr_med, enc_med, size_kb])
+        logs.append(
+            f"  K={k_done} | |V|={V} | S={S} | N={N} | F={F:.4f} | UNK={unk_pct:.4f}% | "
+            f"VN_luot={vn_tok:.2f}% | VN_loai={vn_type:.2f}% | Khac_luot={khac_tok:.2f}% | Khac_loai={khac_type:.2f}% | "
+            f"Train={tr_med:.3f}s {tr_runs} | Encode={enc_med:.4f}s {enc_runs} | File={size_kb} KB\n"
+        )
+
+    csv_rel = f"results/eval_k{suffix}.csv"
+    log_rel = f"logs/eval_k{suffix}.log"
+    write_csv(csv_rel, [
+        "K", "Vocab_size", "Test_S", "Test_N", "F", "UNK_tok_pct",
+        "VN_luot_pct", "VN_loai_pct", "Khac_luot_pct", "Khac_loai_pct", "Train_s", "Encode_s", "File_KB",
+    ], rows)
+    with open(os.path.join(BASE_DIR, log_rel), "w", encoding="utf-8") as f:
+        tag = " | attach_eow=True" if attach_eow else ""
+        f.write(f"=== K={k_list}{tag} | Repeats={REPEATS} | Train={TRAIN_MB}MB (U'={len(word_counts)}, Prep={prep_t}s) | Test={test_mb}MB ===\n")
+        f.writelines(logs)
+    return csv_rel, log_rel, vocab_sizes
+
+
 if __name__ == "__main__":
     k_list = list(dict.fromkeys(map(int, sys.argv[1:]))) if len(sys.argv) > 1 else [4000, 8000]
     os.makedirs(os.path.join(BASE_DIR, "logs"), exist_ok=True)
@@ -66,32 +111,12 @@ if __name__ == "__main__":
     norm_test = unicodedata.normalize("NFC", test_text)
     test_counts = Counter(BPETokenizer.DEFAULT_RX.findall(norm_test))
 
-    rows, logs = [], []
-    for k in k_list:
-        tr_runs = []
-        for _ in range(REPEATS):
-            res = train_bpe(word_counts, k, level="3", min_pair_freq=2, log_interval=0, extra_tokens=EXTRA_TOKENS)
-            tr_runs.append(res["time"])
-
-        k, V = len(res["merges"]), len(res["vocab"])
-        tr_med = round(statistics.median(tr_runs), 3)
-        size_kb = save_model(os.path.join(BASE_DIR, "model", f"bpe_k{k}.json"), res, preprocess_time=prep_t)
-        tok = BPETokenizer(res["vocab"], res["merges"])
-        S, N, F, unk_pct, vn_tok, vn_type, khac_tok, khac_type = eval_token(tok, test_counts)
-        _, enc_runs, enc_med = median_time(lambda: (tok.clear_cache(), tok.encode(norm_test, use_cache=True))[1])
-
-        rows.append([k, V, S, N, F, unk_pct, vn_tok, vn_type, khac_tok, khac_type, tr_med, enc_med, size_kb])
-        logs.append(
-            f"  K={k} | |V|={V} | S={S} | N={N} | F={F:.4f} | UNK={unk_pct:.4f}% | "
-            f"VN_luot={vn_tok:.2f}% | VN_loai={vn_type:.2f}% | Khac_luot={khac_tok:.2f}% | Khac_loai={khac_type:.2f}% | "
-            f"Train={tr_med:.3f}s {tr_runs} | Encode={enc_med:.4f}s {enc_runs} | File={size_kb} KB\n"
+    target_vs = None
+    for attach_eow in (False, True):
+        csv_rel, log_rel, vs = run_eval(
+            k_list, word_counts, prep_t, norm_test, test_counts, test_mb,
+            attach_eow=attach_eow, target_vs=target_vs,
         )
-
-    write_csv("results/eval_k.csv", [
-        "K", "Vocab_size", "Test_S", "Test_N", "F", "UNK_tok_pct",
-        "VN_luot_pct", "VN_loai_pct", "Khac_luot_pct", "Khac_loai_pct", "Train_s", "Encode_s", "File_KB",
-    ], rows)
-    with open(os.path.join(BASE_DIR, "logs", "eval_k.log"), "w", encoding="utf-8") as f:
-        f.write(f"=== K={k_list} | Repeats={REPEATS} | Train={TRAIN_MB}MB (U'={len(word_counts)}, Prep={prep_t}s) | Test={test_mb}MB ===\n")
-        f.writelines(logs)
-    print(f"Hoàn tất K={k_list}! Xem 'logs/eval_k.log' và 'results/eval_k.csv'.")
+        if not attach_eow:
+            target_vs = vs
+        print(f"Hoàn tất K={k_list} (attach_eow={attach_eow})! Xem '{log_rel}' và '{csv_rel}'.")
