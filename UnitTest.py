@@ -3,7 +3,7 @@ import tempfile
 import unicodedata
 import unittest
 from collections import Counter
-from BPE_AIO import save_model, train_bpe
+from BPE_AIO import EXTRA_TOKENS, save_model, train_bpe
 from encoding import BPETokenizer
 
 class TestVietnameseBPE(unittest.TestCase):
@@ -134,6 +134,46 @@ class TestVietnameseBPE(unittest.TestCase):
                 tok_loaded.decode(tok_loaded.encode("aaaa ababab", keep_whitespace=True), has_whitespace=True),
                 "aaaa ababab",
             )
+
+    def test_05_attach_eow_all_levels(self):
+        """Kiểm tra attach_eow=True khớp cả 4 mức (0..3) và dừng đúng target_vocab_size."""
+        res = [train_bpe(self.manual_word_counts, 5, level=lv, min_pair_freq=1, log_interval=0, attach_eow=True) for lv in "0123"]
+        self.assertNotIn("</w>", res[0]["vocab"])
+        for r in res[1:]:
+            self.assertEqual((r["merges"], r["vocab"]), (res[0]["merges"], res[0]["vocab"]))
+        base_v = len(res[0]["vocab"]) - len(res[0]["merges"])
+        r_lim = train_bpe(self.manual_word_counts, 10, level="3", min_pair_freq=1, log_interval=0, attach_eow=True, target_vocab_size=base_v + 2)
+        self.assertEqual((len(r_lim["merges"]), len(r_lim["vocab"])), (2, base_v + 2))
+
+    def test_06_attach_eow_encode_decode_nfc(self):
+        """Kiểm tra attach_eow=True: dấu câu 1 token, <unk> và encode/decode chuẩn hóa NFD -> NFC."""
+        counts = Counter({"tiếng": 6, "Việt": 6, "Mù": 4, "Cang": 4, "Chải": 4, "uẩn": 4, "khúc": 4})
+        r = train_bpe(counts, 20, level="3", min_pair_freq=2, log_interval=0, extra_tokens=EXTRA_TOKENS, attach_eow=True)
+        tok = BPETokenizer(r["vocab"], r["merges"], attach_eow=True)
+        self.assertEqual((tok.encode(",", use_unk=True), tok.encode("@", use_unk=True)), ([",</w>"], ["<unk>"]))
+
+        nfc = "tiếng Việt: Mù Cang Chải, uẩn khúc (2026)!"
+        nfd = unicodedata.normalize("NFD", nfc)
+        self.assertNotEqual(nfd, nfc)
+        for cache in (False, True):
+            tok.clear_cache()
+            restored = tok.decode(tok.encode(nfd, use_cache=cache, keep_whitespace=True), has_whitespace=True)
+            self.assertEqual(restored, nfc)
+            self.assertTrue(unicodedata.is_normalized("NFC", restored))
+            self.assertEqual(tok.encode_ids(nfd, use_cache=cache), tok.encode_ids(nfc, use_cache=cache))
+
+    def test_07_attach_eow_json_autodetect(self):
+        """Kiểm tra save_model + from_json tự nhận attach_eow (False/True) và round-trip giữ NFC."""
+        nfc = "học hóa, Việt!"
+        nfd = unicodedata.normalize("NFD", nfc)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for eow_flag in (False, True):
+                r = train_bpe(self.manual_word_counts, 5, level="3", min_pair_freq=1, log_interval=0, extra_tokens=EXTRA_TOKENS, attach_eow=eow_flag)
+                path = os.path.join(tmpdir, f"m_{int(eow_flag)}.json")
+                save_model(path, r, preprocess_time=0.01)
+                tok = BPETokenizer.from_json(path)
+                self.assertEqual(tok.attach_eow, eow_flag)
+                self.assertEqual(tok.decode(tok.encode(nfd, keep_whitespace=True), has_whitespace=True), nfc)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

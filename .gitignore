@@ -17,6 +17,7 @@ data/*.txt
 data/*.bin
 data/*.jsonl
 
-# Tệp mô hình sinh ra khi chạy thực nghiệm
+# Tệp mô hình sinh ra khi chạy thực nghiệm (giữ lại bản bpe_k8000_eow.json để chạy demo ngay)
 model/*.json
+!model/bpe_k8000_eow.json
 
